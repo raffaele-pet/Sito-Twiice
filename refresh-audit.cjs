@@ -4,18 +4,16 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});const base='http://127.0.0.1:'+server.address().port+'/';try{
  for(const width of [1440,768,390,320]){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});const page=await context.newPage();const errors=[];const missing=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(base))missing.push(r.url())});await page.route(/^https:\/\//,r=>r.abort());
-  await page.goto(base+'index.html');await page.locator('.universe-door').first().waitFor();
-  assert.equal(await page.locator('.universe-door').count(),3);
+  await page.goto(base+'index.html');await page.locator('.worlds-map').waitFor();
+  assert.equal(await page.locator('.worlds-map .ws-set').count(),3);
   assert.equal(await page.locator('#reveal h1 svg.hero-logo').count(),1);
   assert.equal(await page.locator('#sky .backdrop img').getAttribute('fetchpriority'),'high');
   assert.equal(await page.locator('#sky .backdrop img').getAttribute('src'),'assets/sky-clear-3840.webp');
   assert.equal(await page.locator('#sky .backdrop img').getAttribute('srcset'),null);
-  assert.equal(await page.locator('.universe-door img[loading="lazy"]').count(),3);
   assert.equal(await page.locator('.people-portrait img[loading="lazy"]').count(),2);
   assert(await page.locator('#sky .backdrop img').evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
 
   assert.equal(await page.locator('.nav-contact .twiice-arrow path').getAttribute('d'),'M5 19 19 5M5 5h14v14');
-  assert.equal(await page.locator('.door-arrow .twiice-arrow').count(),3);
   assert.equal(await page.locator('.feature-open .twiice-arrow').count(),1);
   assert.equal(await page.locator('#highlight-thumbnails button').count(),4);
   assert.equal(await page.getByText('Astrocane',{exact:true}).count(),0);
@@ -31,7 +29,7 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   await page.locator('#light').click();assert(await page.locator('body').evaluate(el=>el.classList.contains('night')));
   assert.equal(await page.locator('.site-star').count(),6);
   await page.locator('#light').click();
-  if(process.env.SCREENSHOTS){await page.locator('#persone').screenshot({path:'qa-people-'+width+'.png'});await page.locator('.universe-doors').screenshot({path:'qa-worlds-'+width+'.png'});await page.locator('#sky').screenshot({path:'qa-hero-'+width+'.png'});}
+  if(process.env.SCREENSHOTS){await page.locator('#persone').screenshot({path:'qa-people-'+width+'.png'});await page.locator('.worlds-sets').screenshot({path:'qa-worlds-'+width+'.png'});await page.locator('#sky').screenshot({path:'qa-hero-'+width+'.png'});}
   await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card-arrow .twiice-arrow').count(),13);assert.equal(await page.locator('.tc-card').count(),13);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
   assert.equal(await page.locator('.tc-world-group[data-group="labs"] .tc-card').count(),8);assert.equal(await page.locator('.tc-world-group[data-group="projects"] .tc-card').count(),2);
   await page.locator('#project-grid img').evaluateAll(async imgs=>await Promise.all(imgs.map(async img=>{try{await img.decode()}catch{};if(!img.naturalWidth)throw Error('Missing thumbnail: '+img.src)})));
@@ -71,7 +69,7 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   await page.goto(base+'progetti.html?world=projects');assert.equal(await page.locator('.tc-card').count(),2);
   await page.goto(base+'progetti.html?world=labs&category=brand');assert.equal(await page.locator('.tc-card').count(),8);
   assert.equal(new URL(page.url()).searchParams.has('category'),false);
-  await page.locator('[data-clear-filters]').click();assert.equal(await page.locator('.tc-card').count(),13);
+  await page.locator('[data-world=all]').click();assert.equal(await page.locator('.tc-card').count(),13);
   for(const [skill,count] of [['brand',3],['images',10],['web',3],['tools',10]]){await page.locator('#tc-category').selectOption(skill);assert.equal(await page.locator('.tc-card').count(),count);}
   await checkOverflow();
   for(const id of ['astrocane','engineering-2k','coreve']){await page.goto(base+'progetto.html?id='+id);assert(await page.getByRole('heading',{name:'Progetto non trovato.'}).isVisible());}

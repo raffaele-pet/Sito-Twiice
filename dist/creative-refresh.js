@@ -8,5 +8,5 @@
      observer.unobserve(entry.target);
    }
  },{threshold:.16});
- document.querySelectorAll('.universe-door,.featured-heading,.people-card').forEach(el=>observer.observe(el));
+ document.querySelectorAll('.featured-heading,.people-card').forEach(el=>observer.observe(el));
 })();

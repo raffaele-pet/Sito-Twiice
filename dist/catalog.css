@@ -22,14 +22,6 @@ html:has(body.catalog-page){scroll-behavior:smooth;scroll-padding-top:145px}
 .catalog-page .tc-chip{padding:10px 15px;min-height:44px;border-radius:var(--tc-button-radius);border:1px solid var(--line);background:transparent;color:var(--text);font-size:12px;line-height:1.5;transition:background .2s,color .2s,border-color .2s}
 .catalog-page .tc-chip:hover{border-color:var(--text);background:var(--tc-panel)}
 .catalog-page .tc-chip.active{background:var(--text);color:var(--paper);border-color:var(--text)}
-.catalog-page .tc-search-field{display:flex;align-items:center;gap:12px;width:min(100%,480px);border-bottom:1px solid var(--line);padding:10px 0;background:transparent;scroll-margin-block:140px 30px}
-.catalog-page .tc-search-field:focus-within{border-color:var(--text)}
-.catalog-page .tc-search-field>.tc-icon{flex:none;color:var(--muted)}
-.catalog-page .tc-search-field input{width:100%;min-width:0;min-height:30px;background:transparent;border:0;border-radius:0;outline:none;font-size:16px;color:var(--text)}
-.catalog-page .tc-search-field input:focus-visible{outline:none}
-.catalog-page .tc-search-field input::placeholder{color:var(--muted)}
-.catalog-page .tc-search-clear{display:grid;place-items:center;flex:none;background:transparent;border:0;padding:8px;color:var(--text);min-width:44px;min-height:44px}
-.catalog-page .tc-result-count{font-size:12px;color:var(--muted);margin:22px var(--tc-gutter)}
 .catalog-page .tc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px;margin:0 var(--tc-gutter) 70px}
 .catalog-page .tc-card{min-width:0;position:relative}
 .catalog-page .tc-poster{display:block;aspect-ratio:16/9;position:relative;border-radius:7px;outline:2px solid transparent;outline-offset:4px;background:var(--tc-panel);overflow:hidden;transition:outline-color .25s}

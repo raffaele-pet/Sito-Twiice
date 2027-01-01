@@ -56,7 +56,7 @@
         <div class="pin-intro-copy">
           <h1 id="pin-title">${project.title}</h1>
           <p>${project.subtitle}</p>
-          <a class="pin-jump" href="#${collections[0].id}">Esplora la collezione <span aria-hidden="true">↓</span></a>
+          <a class="action-link" href="#${collections[0].id}">Esplora la collezione <span aria-hidden="true">↓</span></a>
         </div>
         <img class="pin-cover" src="${project.image}" alt="" width="960" height="540" fetchpriority="high">
       </section>

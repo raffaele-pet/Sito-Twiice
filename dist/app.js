@@ -2,7 +2,7 @@
 'use strict';
 const sky=document.querySelector('#sky'),light=document.querySelector('#light');
 const storage={get(key,fallback){try{return JSON.parse(sessionStorage.getItem(key))??fallback}catch{return fallback}},set(key,value){try{sessionStorage.setItem(key,JSON.stringify(value))}catch{}}};
-function setNight(night){document.body.classList.toggle('night',night);document.querySelectorAll('img[data-brand-logo]').forEach(img=>img.src=night&&!img.closest('.home-header')?'twiice-logo-hq-dark.svg':'twiice-logo-hq-day.svg');light.setAttribute('aria-pressed',String(night));document.querySelector('#light-label').textContent=night?'Accendi la luce':'Spegni la luce';storage.set('twiice-night',night);}
+function setNight(night){document.body.classList.toggle('night',night);document.querySelectorAll('img[data-brand-logo]').forEach(img=>img.src=night?'twiice-logo-hq-dark.svg':'twiice-logo-hq-day.svg');light.setAttribute('aria-pressed',String(night));document.querySelector('#light-label').textContent=night?'Accendi la luce':'Spegni la luce';storage.set('twiice-night',night);}
 setNight(storage.get('twiice-night',false)===true);light.addEventListener('click',()=>setNight(!document.body.classList.contains('night')));
 if(document.modelContext?.registerTool){const lifecycle=new AbortController();const tools=[{name:'read_twiice_sky',description:'Read TWIICE theme and collected stars across the site.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute(){return {night:document.body.classList.contains('night'),logoVisible:true,collected:window.TwiiceStars?.read()??[]}}},{name:'set_twiice_light',description:'Set TWIICE to day or night.',inputSchema:{type:'object',properties:{night:{type:'boolean'}},required:['night'],additionalProperties:false},annotations:{readOnlyHint:false},execute(input){if(typeof input.night!=='boolean')throw Error('night must be boolean');setNight(input.night);return {night:input.night}}}];for(const tool of tools){try{Promise.resolve(document.modelContext.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{})}catch{}}addEventListener('pagehide',()=>lifecycle.abort(),{once:true});}
 // Contact details are submitted only when the visitor sends the form.
@@ -18,11 +18,17 @@ function validateAttachments(){
  attachmentStatus.textContent=error||(count?`${count} ${count===1?'file selezionato':'file selezionati'} · ${(total/1000000).toLocaleString('it-IT',{maximumFractionDigits:2})} MB / 10 MB`:'');
  attachmentStatus.classList.toggle('has-error',Boolean(error));return !error;
 }
-attachmentList.addEventListener('change',validateAttachments);
-attachmentList.addEventListener('click',event=>{const button=event.target.closest('.remove-attachment');if(!button)return;const slot=button.closest('.attachment-slot');if(attachmentList.children.length===1){slot.querySelector('input').value=''}else slot.remove();addAttachment.hidden=false;validateAttachments()});
-addAttachment.addEventListener('click',()=>{attachmentSequence++;const slot=document.createElement('div');slot.className='attachment-slot';slot.innerHTML=`<label for="attachment-${attachmentSequence}" class="sr-only">Allegato ${attachmentSequence}</label><input id="attachment-${attachmentSequence}" type="file" name="attachment${attachmentSequence}" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif" aria-describedby="attachment-hint attachment-status"><button class="remove-attachment" type="button" aria-label="Rimuovi allegato ${attachmentSequence}">×</button>`;attachmentList.append(slot);slot.querySelector('input').focus();if(attachmentList.children.length>=5)addAttachment.hidden=true});
+// Offer another slot, or a way to remove one, only once there is a file.
+function syncAttachments(){
+ const slots=[...attachmentList.children];
+ slots.forEach(slot=>slot.classList.toggle('has-file',slot.querySelector('input').files.length>0));
+ addAttachment.hidden=slots.length>=5||slots.some(slot=>!slot.classList.contains('has-file'));
+}
+attachmentList.addEventListener('change',()=>{validateAttachments();syncAttachments()});
+attachmentList.addEventListener('click',event=>{const button=event.target.closest('.remove-attachment');if(!button)return;const slot=button.closest('.attachment-slot');if(attachmentList.children.length===1){slot.querySelector('input').value=''}else slot.remove();validateAttachments();syncAttachments()});
+addAttachment.addEventListener('click',()=>{attachmentSequence++;const slot=document.createElement('div');slot.className='attachment-slot';slot.innerHTML=`<label for="attachment-${attachmentSequence}" class="sr-only">Allegato ${attachmentSequence}</label><input id="attachment-${attachmentSequence}" type="file" name="attachment${attachmentSequence}" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif" aria-describedby="attachment-hint attachment-status"><button class="remove-attachment" type="button" aria-label="Rimuovi allegato ${attachmentSequence}">×</button>`;attachmentList.append(slot);slot.querySelector('input').focus();syncAttachments()});
 contactForm.addEventListener('submit',event=>{if(!validateAttachments()){event.preventDefault();contactForm.reportValidity();return}const button=contactForm.querySelector('[type="submit"]');document.querySelector('#brief-status').textContent='Invio in corso…';button.disabled=true;button.firstChild.textContent='Invio in corso '});
-addEventListener('pageshow',()=>{const button=contactForm.querySelector('[type="submit"]');button.disabled=false;button.firstChild.textContent='Invia la tua idea ';document.querySelector('#brief-status').textContent=''});
+addEventListener('pageshow',()=>{const button=contactForm.querySelector('[type="submit"]');button.disabled=false;button.firstChild.textContent='Invia la tua idea ';document.querySelector('#brief-status').textContent='';syncAttachments()});
 
 // Fade content beneath the fixed header as it reaches the navigation controls.
 const siteHeader=document.querySelector('#sky > header');

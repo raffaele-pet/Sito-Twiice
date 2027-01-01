@@ -22,7 +22,7 @@ button:disabled { cursor: default; opacity: .56; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  width: min(94%, 1300px);
+  width: min(94%, 1360px);
   margin: auto;
   padding: 10px 0;
   border-bottom: 1px solid #546489;
@@ -32,7 +32,7 @@ button:disabled { cursor: default; opacity: .56; }
 .game-back { padding: 8px 4px; text-underline-offset: .25em; }
 
 .game-shell {
-  width: min(94%, 1300px);
+  width: min(94%, 1360px);
   margin: 0 auto 36px;
 }
 
@@ -48,8 +48,8 @@ button:disabled { cursor: default; opacity: .56; }
 .game-heading h1 {
   margin: 0;
   font-size: clamp(36px, 6vw, 72px);
-  font-weight: 400;
-  letter-spacing: -.045em;
+  font-weight: 700;
+  letter-spacing: -.035em;
   line-height: 1;
 }
 
@@ -406,4 +406,10 @@ button.game-card[data-card-id] {
 
 @media (prefers-reduced-motion: reduce) {
   .game-victory-card { animation: none; }
+}
+
+/* Same side margin as the rest of the site, where the table has room to spare. */
+@media (min-width: 1000px) {
+  .game-header, .game-shell { width: min(88%, 1360px); }
+  .game-header img { width: 105px; height: auto; }
 }
