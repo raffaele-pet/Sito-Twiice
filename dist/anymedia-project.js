@@ -59,4 +59,6 @@ window.renderAnyMediaProject = (root, project) => {
       ${download}
     </section>
   </article>`;
+  const film = root.querySelector('.am-film');
+  film.firstElementChild.addEventListener('load', () => film.classList.add('is-loaded'), { once: true });
 };

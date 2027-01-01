@@ -6,8 +6,9 @@
 .am-page p{font-size:var(--t-body);line-height:var(--lh-text);text-wrap:pretty}
 
 /* Same frame as the other films. On phones the animation has its own portrait version. */
-/* One clean cut: a background behind the rounded frame shows as a dark line on the orange ending. */
-.film-layout .film-main .am-film{background:none;border-radius:0;clip-path:inset(1px round var(--r-media))}
+/* Orange while the animation arrives, like its first frame; then nothing behind it, for a clean edge. */
+.film-layout .film-main .am-film{background:linear-gradient(#ffa335,#ff942b);border-radius:0;clip-path:inset(1px round var(--r-media))}
+.film-layout .film-main .am-film.is-loaded{background:none}
 .am-page .am-film-note{margin-top:12px;font-size:13px;line-height:var(--lh-small);color:var(--muted);text-align:right}
 
 .am-mark{flex:none;width:1.15em;height:1.15em;fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
@@ -69,4 +70,4 @@
  .am-get{flex-direction:column;align-items:flex-start}
  .am-actions .am-download,.am-get .am-download{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.am-page *{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.am-page *{transition:none!important}.film-layout .film-main .am-film:not(.is-loaded){background:var(--am-graphite)}}

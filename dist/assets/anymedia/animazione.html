@@ -27,6 +27,14 @@ html, body { margin: 0; height: 100%; background: #1c1c1e; }
   background: var(--graphite); color: var(--text); font-family: var(--display); -webkit-font-smoothing: antialiased;
 }
 #anymedia * { box-sizing: border-box; }
+/* The script is at the end of a large file. Until it has placed everything, show only the orange the
+   animation opens with. The same orange stays underneath whenever the screen is orange all over. */
+#anymedia:not(.ready), #anymedia.flooded { background: linear-gradient(#ffa335, #ff942b); }
+@media (max-aspect-ratio: 95/100) { #anymedia:not(.ready), #anymedia.flooded { background: linear-gradient(#ffaa39, #ff8e28); } }
+#anymedia:not(.ready) > * { visibility: hidden; }
+#anymedia.ready > * { animation: appear .3s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #anymedia:not(.ready) { background: var(--graphite); } #anymedia.ready > * { animation: none; } }
 #anymedia p { margin: 0; }
 .stage, .ending { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .stage { user-select: none; pointer-events: none; }
@@ -1044,7 +1052,7 @@ function render() {
   }
   root.classList.toggle('on-orange', now < 2.05 || now > CUES.flood + .25);
   // Orange all over: no graphite left underneath to show along a rounded edge.
-  root.style.backgroundColor = now < 1.75 || now > CUES.flood + .96 ? '#ff9a30' : '';
+  root.classList.toggle('flooded', now < 1.75 || now > CUES.flood + .96);
   for (const { start, end, fill } of chapterBars) fill.style.transform = `scaleX(${clamp((now - start) / (end - start))})`;
   const clipTime = now - CUES.film.hero, rolling = clipTime >= 0 && now < CUES.film.land;
   const target = clamp(clipTime, 0, MEDIA.seconds - .05);
@@ -1090,6 +1098,7 @@ function fit() {
   if (layout !== stage) build(layout);
   for (const node of nodes) node.last = '';
   render();
+  root.classList.add('ready');
 }
 
 await document.fonts.load('700 20px "AnyMedia Display"').catch(() => {});
