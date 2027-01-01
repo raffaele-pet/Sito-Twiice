@@ -18,7 +18,7 @@ const worlds=[
 // A world identifies why a project exists; a competence describes what we do.
 const studioSkills={
  'disney-adv':['images','tools'],'the-coffin':['images','tools'],
- 'bib':['tools','images','web'],'spille-personalizzate':['brand','images'],
+ 'bib':['tools','images','web'],'anymedia-downloader':['tools','images'],'spille-personalizzate':['brand','images'],
  'carte-da-gioco':['brand','images'],'twiice':['web','brand'],
  'repo-camera-motion-studio':['web','images','tools']
 };
@@ -28,7 +28,7 @@ function skillsFor(project){
  return [...new Set(normalized.length?normalized:['images'])];
 }
 const skillTitle=id=>categories.find(c=>c.id===id)?.title||'';
-const projectWorlds={'disney-adv':'originals','the-coffin':'originals','twiice':'originals','bib':'labs','spille-personalizzate':'projects','carte-da-gioco':'projects'};
+const projectWorlds={'disney-adv':'originals','the-coffin':'originals','twiice':'originals','bib':'labs','anymedia-downloader':'labs','spille-personalizzate':'projects','carte-da-gioco':'projects'};
 const studio=(window.TWIICE_PROJECTS||[]).map(p=>({...p,name:p.id,author:p.author||(p.id==='twiice'?'TWIICE':'Nicole Piffer'),type:'project',url:`progetto.html?id=${encodeURIComponent(p.id)}`,external:false}));
 const projects=[...studio,...(window.TWIICE_REPOSITORIES||[])].map(p=>({...p,world:projectWorlds[p.id]||'labs',categories:skillsFor(p)}));
 const main=document.querySelector('#catalog-view');

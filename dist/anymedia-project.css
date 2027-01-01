@@ -1,0 +1,71 @@
+/* AnyMedia Downloader: the app's graphite and orange inside the TWIICE grid. */
+.am-page{--am-orange:#ff9f0a;--am-ink:#211408;--am-graphite:#1c1c1e;--am-text:#f5f5f7;--am-muted:#b0b0b5}
+.am-page :is(h2,h3,p,ol){margin:0}
+.am-page h2{font-size:var(--t-m);line-height:var(--lh-m);letter-spacing:-.03em;text-wrap:balance}
+.am-page h3{font-size:var(--t-s);font-weight:700;line-height:var(--lh-s);letter-spacing:-.02em}
+.am-page p{font-size:var(--t-body);line-height:var(--lh-text);text-wrap:pretty}
+
+/* Same frame as the other films. On phones the animation has its own portrait version. */
+.film-layout .film-main .am-film{background:var(--am-graphite)}
+.am-page .am-film-note{margin-top:12px;font-size:13px;line-height:var(--lh-small);color:var(--muted);text-align:right}
+
+.am-mark{flex:none;width:1.15em;height:1.15em;fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.am-mark-bar{fill:none;stroke-width:3.2}
+.am-download{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 26px;border-radius:var(--r-media);background:var(--am-orange);color:var(--am-ink);font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;transition:background .2s}
+.am-download:hover{background:#ffb340}
+.am-download:hover .am-mark path:first-child{transform:translateY(1.5px)}
+.am-download .am-mark path:first-child{transition:transform .25s cubic-bezier(.32,.72,0,1)}
+.am-page :is(.am-download,summary,a):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+.am-intro{display:grid;grid-template-columns:var(--cols);gap:28px var(--col-gap);margin:calc(var(--section)*.75) 0 var(--section)}
+.am-name img{display:block;width:clamp(64px,6vw,88px);height:auto;margin-bottom:20px}
+.portfolio-page .am-page .film-title{margin:0;font-size:var(--t-l);line-height:var(--lh-l);letter-spacing:var(--tracking);max-width:8em}
+.am-page .am-lead{font-size:clamp(22px,2.3vw,32px);font-weight:500;line-height:1.28;letter-spacing:-.02em;margin-bottom:16px}
+.am-pitch p{max-width:var(--measure)}
+.am-pitch p:not(.am-lead,.am-facts){font-size:var(--t-lead)}
+.am-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px}
+.am-page .am-facts{margin-top:14px;font-size:var(--t-small);line-height:var(--lh-small);color:var(--muted)}
+
+/* The app's window, in the same dark room as the animation. */
+.am-how{display:grid;grid-template-columns:var(--cols);align-items:center;gap:36px var(--col-gap);overflow:hidden;padding:clamp(24px,4.4vw,64px);border-radius:var(--r-panel);background:radial-gradient(60% 90% at 74% 50%,#ff9f0a2b,transparent) var(--am-graphite);color:var(--am-text)}
+.am-how ol{display:grid;gap:22px;margin-top:clamp(24px,2.6vw,36px);padding:0;list-style:none;counter-reset:step}
+.am-how li{display:grid;grid-template-columns:32px minmax(0,1fr);counter-increment:step}
+.am-how li:before{content:counter(step);grid-row:1/3;color:var(--am-orange);font:700 var(--t-s)/var(--lh-s) var(--font-display)}
+.am-how li p{margin-top:4px;color:var(--am-muted)}
+.am-how img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px #ffffff24,0 30px 70px #0009}
+
+.am-split{display:grid;grid-template-columns:var(--cols);gap:24px var(--col-gap);margin-top:calc(var(--section)*1.15)}
+.am-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,44px)}
+.am-features>div{padding:20px 0 26px;border-top:1px solid var(--line)}
+.am-features p{margin-top:6px;color:var(--muted)}
+.am-questions{border-bottom:1px solid var(--line)}
+.am-questions details{border-top:1px solid var(--line)}
+.am-questions summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding:12px 0;font-family:var(--font-display);font-size:var(--t-s);font-weight:700;line-height:var(--lh-s);letter-spacing:-.02em;cursor:pointer;list-style:none}
+.am-questions summary::-webkit-details-marker{display:none}
+.am-questions summary:after{content:'';flex:none;width:9px;height:9px;margin:-4px 5px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.am-questions [open]>summary:after{transform:translateY(5px) rotate(225deg)}
+.am-questions p{max-width:var(--measure);padding-bottom:22px;color:var(--muted)}
+.am-questions :is(a,strong){color:var(--text)}
+.am-questions a{text-decoration:underline;text-underline-offset:3px}
+
+/* Ends where the animation ends: orange, with the dark button. */
+.am-get{display:flex;align-items:center;gap:clamp(20px,2.6vw,36px);margin-top:calc(var(--section)*1.15);padding:clamp(28px,3.6vw,52px) clamp(24px,4.4vw,64px);border-radius:var(--r-panel);background:linear-gradient(#ffb13c,#ff8f2a);color:var(--am-ink)}
+.am-get>.am-mark{width:clamp(48px,5vw,72px);height:auto}
+.am-get>div{margin-right:auto}
+.am-get p{margin-top:4px}
+.am-get .am-download{flex:none;background:var(--am-ink);color:#ffbe47}
+.am-get .am-download:hover{background:#3a2410}
+
+@media(max-width:960px){
+ .am-intro,.am-how,.am-split{grid-template-columns:minmax(0,1fr)}
+ .am-name{display:flex;align-items:center;gap:18px}
+ .am-name img{margin:0}
+}
+@media(max-width:600px){
+ .film-layout .film-main .am-film{height:auto;aspect-ratio:2/3}
+ .am-features{grid-template-columns:minmax(0,1fr)}
+ .am-features>div{padding:16px 0 20px}
+ .am-get{flex-direction:column;align-items:flex-start}
+ .am-actions .am-download,.am-get .am-download{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.am-page *{transition:none!important}}

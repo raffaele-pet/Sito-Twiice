@@ -29,62 +29,6 @@ window.TWIICE_REPOSITORIES = [
     "catalogImage": "assets/thumbs/cosmos.webp"
   },
   {
-    "name": "gallery-dl-windows-gui",
-    "url": "https://github.com/raffaele-pet/gallery-dl-windows-gui",
-    "title": "Gallery",
-    "subtitle": "DOWNLOAD. COLLECT.",
-    "image": "assets/catalog/forest.jpg",
-    "categories": [
-      "images",
-      "tools"
-    ],
-    "kicker": "La tua prossima collezione",
-    "description": "Un’interfaccia Windows per gallery-dl, con installer automatico, cookie del browser e opzioni avanzate.",
-    "language": "Python",
-    "updated": "2026-10-17T11:07:23Z",
-    "id": "repo-gallery-dl-windows-gui",
-    "author": "Raffaele",
-    "type": "repository",
-    "kind": "Python · Open source",
-    "imageClass": "landscape",
-    "external": true,
-    "tags": [
-      "Python",
-      "images",
-      "desktop"
-    ],
-    "displayTitle": "Gallery DL",
-    "catalogImage": "assets/thumbs/forest.webp"
-  },
-  {
-    "name": "yt-dlp-windows-gui",
-    "url": "https://github.com/raffaele-pet/yt-dlp-windows-gui",
-    "title": "yt-dlp",
-    "subtitle": "WINDOWS GUI",
-    "image": "assets/catalog/neon.jpg",
-    "categories": [
-      "video",
-      "tools"
-    ],
-    "kicker": "I tuoi media, a modo tuo",
-    "description": "Un’interfaccia Windows non ufficiale per yt-dlp, con installer automatico e download di video e audio.",
-    "language": "Python",
-    "updated": "2026-09-23T15:01:48Z",
-    "id": "repo-yt-dlp-windows-gui",
-    "author": "Raffaele",
-    "type": "repository",
-    "kind": "Python · Open source",
-    "imageClass": "landscape",
-    "external": true,
-    "tags": [
-      "Python",
-      "video",
-      "desktop"
-    ],
-    "displayTitle": "YT-DLP GUI",
-    "catalogImage": "assets/thumbs/neon.webp"
-  },
-  {
     "name": "realtime-captions-system-audio-gui",
     "url": "https://github.com/raffaele-pet/realtime-captions-system-audio-gui",
     "title": "Real-time",

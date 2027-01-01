@@ -30,8 +30,8 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.equal(await page.locator('.site-star').count(),6);
   await page.locator('#light').click();
   if(process.env.SCREENSHOTS){await page.locator('#persone').screenshot({path:'qa-people-'+width+'.png'});await page.locator('.worlds-sets').screenshot({path:'qa-worlds-'+width+'.png'});await page.locator('#sky').screenshot({path:'qa-hero-'+width+'.png'});}
-  await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card-arrow .twiice-arrow').count(),13);assert.equal(await page.locator('.tc-card').count(),13);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
-  assert.equal(await page.locator('.tc-world-group[data-group="labs"] .tc-card').count(),8);assert.equal(await page.locator('.tc-world-group[data-group="projects"] .tc-card').count(),2);
+  await page.goto(base+'progetti.html');await page.locator('.tc-card').first().waitFor();assert.equal(await page.locator('.tc-card-arrow .twiice-arrow').count(),12);assert.equal(await page.locator('.tc-card').count(),12);assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','labs','projects']);assert.equal(await page.locator('.tc-world-group[data-group="originals"] .tc-card').count(),3);
+  assert.equal(await page.locator('.tc-world-group[data-group="labs"] .tc-card').count(),7);assert.equal(await page.locator('.tc-world-group[data-group="projects"] .tc-card').count(),2);
   await page.locator('#project-grid img').evaluateAll(async imgs=>await Promise.all(imgs.map(async img=>{try{await img.decode()}catch{};if(!img.naturalWidth)throw Error('Missing thumbnail: '+img.src)})));
   await checkOverflow();
   if(process.env.SCREENSHOTS){await page.locator('.tc-page').screenshot({path:'qa-catalog-'+width+'.png'});}
@@ -44,12 +44,12 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.deepEqual(await page.locator('.tc-world-group').evaluateAll(els=>els.map(e=>e.dataset.group)),['originals','projects']);
   await checkOverflow();
   await page.locator('[data-world=all]').click();
-  assert.equal(await page.locator('.tc-card').count(),13);
+  assert.equal(await page.locator('.tc-card').count(),12);
   assert.equal(await page.locator('#tc-category').inputValue(),'all');
   assert.equal(new URL(page.url()).searchParams.has('category'),false);
   await page.goto(base+'progetti.html?category=brand');
   await page.locator('[data-world=labs]').click();
-  assert.equal(await page.locator('.tc-card').count(),8);
+  assert.equal(await page.locator('.tc-card').count(),7);
   assert.equal(new URL(page.url()).searchParams.get('world'),'labs');
   assert.equal(new URL(page.url()).searchParams.has('category'),false);
   assert.equal(await page.locator('#tc-category').inputValue(),'all');
@@ -60,17 +60,22 @@ const server=http.createServer((req,res)=>{let file=path.join(__dirname,'dist',d
   assert.equal(await page.locator('[data-world][aria-pressed=true]').count(),0);
   await page.locator('[data-world=originals]').click();assert.equal(await page.locator('.tc-card').count(),3);
   await page.locator('[data-world=projects]').click();assert.equal(await page.locator('.tc-card').count(),2);
-  await page.locator('[data-world=all]').click();assert.equal(await page.locator('.tc-card').count(),13);
+  await page.locator('[data-world=all]').click();assert.equal(await page.locator('.tc-card').count(),12);
   await page.locator('[data-world=labs]').click();
   await page.locator('#tc-search').fill('comfyui');assert.equal(await page.locator('.tc-card').count(),1);
   await page.locator('#tc-search').fill('CoReVe');assert.equal(await page.locator('.tc-card').count(),0);
   await page.locator('#tc-search').fill('Astrocane');assert.equal(await page.locator('.tc-card').count(),0);
-  await page.locator('[data-reset]').click();assert.equal(await page.locator('.tc-card').count(),13);
+  await page.locator('[data-reset]').click();assert.equal(await page.locator('.tc-card').count(),12);
   await page.goto(base+'progetti.html?world=projects');assert.equal(await page.locator('.tc-card').count(),2);
-  await page.goto(base+'progetti.html?world=labs&category=brand');assert.equal(await page.locator('.tc-card').count(),8);
+  await page.goto(base+'progetti.html?world=labs&category=brand');assert.equal(await page.locator('.tc-card').count(),7);
   assert.equal(new URL(page.url()).searchParams.has('category'),false);
-  await page.locator('[data-world=all]').click();assert.equal(await page.locator('.tc-card').count(),13);
-  for(const [skill,count] of [['brand',3],['images',10],['web',3],['tools',10]]){await page.locator('#tc-category').selectOption(skill);assert.equal(await page.locator('.tc-card').count(),count);}
+  await page.locator('[data-world=all]').click();assert.equal(await page.locator('.tc-card').count(),12);
+  for(const [skill,count] of [['brand',3],['images',9],['web',3],['tools',9]]){await page.locator('#tc-category').selectOption(skill);assert.equal(await page.locator('.tc-card').count(),count);}
+  await checkOverflow();
+  // AnyMedia Downloader opens on its animation, then the download.
+  await page.goto(base+'progetto.html?id=anymedia-downloader');
+  assert.equal(await page.locator('.am-film iframe').count(),1);
+  assert.equal(await page.locator('.am-download[href$="/releases/latest/download/AnyMedia-Downloader-Setup.exe"]').count(),2);
   await checkOverflow();
   for(const id of ['astrocane','engineering-2k','coreve']){await page.goto(base+'progetto.html?id='+id);assert(await page.getByRole('heading',{name:'Progetto non trovato.'}).isVisible());}
   assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);console.log('PASS',width,'home, portfolio, filters, images, removed projects, theme');await context.close();
