@@ -110,31 +110,5 @@ window.TWIICE_REPOSITORIES = [
     ],
     "displayTitle": "ZURU Chatbot",
     "catalogImage": "assets/thumbs/ocean.webp"
-  },
-  {
-    "name": "chatbot_semplice",
-    "url": "https://github.com/raffaele-pet/chatbot_semplice",
-    "title": "Chatbot",
-    "subtitle": "KEEP IT SIMPLE",
-    "image": "assets/catalog/camera.jpg",
-    "categories": [
-      "tools"
-    ],
-    "kicker": "Un’idea. Una conversazione.",
-    "description": "Esplora il repository chatbot_semplice su GitHub.",
-    "language": "Python",
-    "updated": "2024-10-25T13:09:26Z",
-    "id": "repo-chatbot_semplice",
-    "author": "Raffaele",
-    "type": "repository",
-    "kind": "Python · Open source",
-    "imageClass": "landscape",
-    "external": true,
-    "tags": [
-      "Python",
-      "ai"
-    ],
-    "displayTitle": "Chatbot semplice",
-    "catalogImage": "assets/thumbs/camera.webp"
   }
 ];
