@@ -1,6 +1,6 @@
 # Progetti TWIICE
 
-[Apri la pagina Progetti](https://nicolepiffer97-art.github.io/Sito-Twiice/progetti.html).
+[Apri la pagina Progetti](https://raffaele-pet.github.io/Sito-Twiice/progetti.html).
 
 La pagina `dist/progetti.html` apre con una fascia di immagini a scorrimento. Il titolo «Progetti» e il sottotitolo rimangono fissi in un livello separato dalle immagini: non ci sono testi, descrizioni o pulsanti dei singoli progetti nella fascia. Le cinque immagini in evidenza mantengono frecce laterali, scorrimento automatico e comandi da tastiera; pallini e pulsante pausa sono rimossi. Il movimento si ferma al passaggio del mouse, al focus, quando la pagina non è visibile e con la preferenza di movimento ridotto. Sotto rimane la griglia di tutti gli 11 progetti, senza scorrimento laterale. Categorie e ricerca seguono direttamente la fascia, senza un secondo titolo. I cinque pulsanti riprendono lo stile arrotondato del sito: **Tutti i progetti** è selezionato all’apertura, seguito dalle quattro categorie.
 
@@ -35,7 +35,7 @@ Controllati in browser: un solo titolo «Progetti», posizione e testo invariati
 
 ## The Coffin
 
-[Apri la scheda The Coffin](https://nicolepiffer97-art.github.io/Sito-Twiice/progetto.html?id=the-coffin).
+[Apri la scheda The Coffin](https://raffaele-pet.github.io/Sito-Twiice/progetto.html?id=the-coffin).
 
 La nuova scheda segue un percorso lineare: video principale in grande, titolo e i sei paragrafi forniti in inglese allineati a sinistra, video making of più raccolto e galleria di 11 immagini. I lettori YouTube includono un collegamento diretto al video. Il nuovo progetto è in **Immagini e movimento** e usa la copertina fornita nel catalogo.
 
@@ -47,7 +47,7 @@ Il video principale apre direttamente la scheda, senza collegamento di ritorno s
 
 ## BIB - Batch Image Board
 
-[Apri la scheda BIB](https://nicolepiffer97-art.github.io/Sito-Twiice/progetto.html?id=bib).
+[Apri la scheda BIB](https://raffaele-pet.github.io/Sito-Twiice/progetto.html?id=bib).
 
 BIB rientra in **Immagini e movimento**. I dati sono in `dist/bib-data.js` e riusano il layout video di The Coffin, con descrizione e link diretto al [tool](https://raffaele-pet.github.io/BIB-Batch-Image-Board/). BIB sostituisce nel catalogo le due voci batch-image-resizer e before-after-slider.
 

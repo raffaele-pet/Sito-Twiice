@@ -148,7 +148,7 @@ html, body { margin: 0; height: 100%; background: #1c1c1e; }
   <div class="ending">
     <p class="ending-name">AnyMedia Downloader</p>
     <p class="ending-note" data-say="note"></p>
-    <a class="ending-button" href="https://github.com/raffaele-pet/AnyMedia-Downloader/releases/latest" target="_blank" rel="noopener" data-say="get"></a>
+    <a class="ending-button" href="https://github.com/raffaele-pet/AnyMedia-Downloader/releases/latest/download/AnyMedia-Downloader-Setup.exe" target="_top" data-say="get"></a>
     <p class="ending-credits" data-say="credits"></p>
   </div>
   <div class="controls">
@@ -1043,6 +1043,8 @@ function render() {
     if (key !== node.last) { node.last = key; node.draw(node.element, value); }
   }
   root.classList.toggle('on-orange', now < 2.05 || now > CUES.flood + .25);
+  // Orange all over: no graphite left underneath to show along a rounded edge.
+  root.style.backgroundColor = now < 1.75 || now > CUES.flood + .96 ? '#ff9a30' : '';
   for (const { start, end, fill } of chapterBars) fill.style.transform = `scaleX(${clamp((now - start) / (end - start))})`;
   const clipTime = now - CUES.film.hero, rolling = clipTime >= 0 && now < CUES.film.land;
   const target = clamp(clipTime, 0, MEDIA.seconds - .05);

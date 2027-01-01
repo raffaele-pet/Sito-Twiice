@@ -4,11 +4,11 @@
 
 La sezione **Progetti** riunisce i lavori di Nicole e le repository di Raffaele con una fascia superiore a scorrimento, tre mondi (Originals, Labs, Projects), filtro per competenza e ricerca nella pagina, usando identità visiva e modalità giorno/notte TWIICE. [Dettagli tecnici](CATALOG.md).
 
-[Apri direttamente il catalogo Progetti](https://nicolepiffer97-art.github.io/Sito-Twiice/progetti.html). L’integrazione, sviluppata su `work/twiice-updates`, è pubblicata da `main` dopo l’approvazione.
+[Apri direttamente il catalogo Progetti](https://raffaele-pet.github.io/Sito-Twiice/progetti.html). L’integrazione, sviluppata su `work/twiice-updates`, è pubblicata da `main` dopo l’approvazione.
 
 ## Visita il sito
 
-[Apri TWIICE · Tra le nuvole](https://nicolepiffer97-art.github.io/Sito-Twiice/)
+[Apri TWIICE · Tra le nuvole](https://raffaele-pet.github.io/Sito-Twiice/)
 
 Il link apre il sito pubblicato su GitHub Pages, navigabile senza account GitHub o ChatGPT.
 
