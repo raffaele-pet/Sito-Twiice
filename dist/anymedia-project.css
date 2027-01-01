@@ -1,5 +1,5 @@
-/* AnyMedia Downloader: the app's graphite and orange inside the TWIICE grid. */
-.am-page{--am-orange:#ff9f0a;--am-ink:#211408;--am-graphite:#1c1c1e;--am-text:#f5f5f7;--am-muted:#b0b0b5}
+/* AnyMedia Downloader: a TWIICE page. Graphite and orange belong to the app, so they stay around its window. */
+.am-page{--am-orange:#ff9f0a;--am-graphite:#1c1c1e;--am-text:#f5f5f7;--am-muted:#b0b0b5}
 .am-page :is(h2,h3,p,ol){margin:0}
 .am-page h2{font-size:var(--t-m);line-height:var(--lh-m);letter-spacing:-.03em;text-wrap:balance}
 .am-page h3{font-size:var(--t-s);font-weight:700;line-height:var(--lh-s);letter-spacing:-.02em}
@@ -11,13 +11,13 @@
 .film-layout .film-main .am-film.is-loaded{background:none}
 .am-page .am-film-note{margin-top:12px;font-size:13px;line-height:var(--lh-small);color:var(--muted);text-align:right}
 
-.am-mark{flex:none;width:1.15em;height:1.15em;fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
-.am-mark-bar{fill:none;stroke-width:3.2}
-.am-download{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 26px;border-radius:var(--r-media);background:var(--am-orange);color:var(--am-ink);font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;transition:background .2s}
-.am-download:hover{background:#ffb340}
-.am-download:hover .am-mark path:first-child{transform:translateY(1.5px)}
-.am-download .am-mark path:first-child{transition:transform .25s cubic-bezier(.32,.72,0,1)}
-.am-page :is(.am-download,summary,a):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* The same button as "Invia la tua idea"; its arrow points down because it downloads. */
+.am-download{display:inline-flex;align-items:center;justify-content:space-between;gap:22px;min-height:54px;padding:14px 18px;border-radius:var(--r-media);background:var(--brand-accent);color:var(--brand-night);font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;transition:box-shadow .2s}
+.am-download:hover{box-shadow:0 4px 16px rgba(var(--brand-glow-rgb),.28)}
+.am-download .action-arrow{display:inline-flex;font-size:16px;color:inherit;transition:transform .25s cubic-bezier(.32,.72,0,1)}
+.am-download .twiice-arrow{transform:rotate(135deg)}
+.am-download:hover .action-arrow{transform:translateY(2px)}
+.am-page :is(.am-download,summary,a):focus-visible{outline:3px solid var(--text);outline-offset:3px}
 
 .am-intro{display:grid;grid-template-columns:var(--cols);gap:28px var(--col-gap);margin:calc(var(--section)*.75) 0 var(--section)}
 .am-name img{display:block;width:clamp(64px,6vw,88px);height:auto;margin-bottom:20px}
@@ -50,13 +50,12 @@
 .am-questions :is(a,strong){color:var(--text)}
 .am-questions a{text-decoration:underline;text-underline-offset:3px}
 
-/* Ends where the animation ends: orange, with the dark button. */
-.am-get{display:flex;align-items:center;gap:clamp(20px,2.6vw,36px);margin-top:calc(var(--section)*1.15);padding:clamp(28px,3.6vw,52px) clamp(24px,4.4vw,64px);border-radius:var(--r-panel);background:linear-gradient(#ffb13c,#ff8f2a);color:var(--am-ink)}
-.am-get>.am-mark{width:clamp(48px,5vw,72px);height:auto}
-.am-get>div{margin-right:auto}
-.am-get p{margin-top:4px}
-.am-get .am-download{flex:none;background:var(--am-ink);color:#ffbe47}
-.am-get .am-download:hover{background:#3a2410}
+/* A slim closing row on the grey of the contact section. */
+.am-get{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:var(--section);padding:16px 16px 16px 28px;border-radius:var(--r-panel);background:#e9ebf0}
+.night .am-get{background:#1b2644}
+.am-page .am-get h2{font-size:var(--t-s);line-height:var(--lh-s);letter-spacing:-.02em}
+.am-page .am-get p{font-size:var(--t-small);line-height:var(--lh-small);color:var(--muted)}
+.am-get .am-download{flex:none}
 
 @media(max-width:960px){
  .am-intro,.am-how,.am-split{grid-template-columns:minmax(0,1fr)}
@@ -67,7 +66,7 @@
  .film-layout .film-main .am-film{height:auto;aspect-ratio:2/3}
  .am-features{grid-template-columns:minmax(0,1fr)}
  .am-features>div{padding:16px 0 20px}
- .am-get{flex-direction:column;align-items:flex-start}
+ .am-get{flex-direction:column;align-items:stretch;padding:20px}
  .am-actions .am-download,.am-get .am-download{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.am-page *{transition:none!important}.film-layout .film-main .am-film:not(.is-loaded){background:var(--am-graphite)}}

@@ -2,8 +2,7 @@
 window.renderAnyMediaProject = (root, project) => {
   'use strict';
   const arrow = '<span class="action-arrow" aria-hidden="true"><svg class="twiice-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></span>';
-  const mark = '<svg class="am-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.6 4.2h14.8L12 15.2z"/><path class="am-mark-bar" d="M5 20.3h14"/></svg>';
-  const download = `<a class="am-download" href="${project.download}">${mark}Scarica per Windows</a>`;
+  const download = `<a class="am-download" href="${project.download}">Scarica per Windows ${arrow}</a>`;
   const link = (href, label) => `<a class="action-link" href="${href}" target="_blank" rel="noopener noreferrer">${label} ${arrow}</a>`;
   const steps = [
     ['Incolla il link', 'Anche più di uno alla volta: l’app li mette in coda.'],
@@ -54,7 +53,6 @@ window.renderAnyMediaProject = (root, project) => {
       <div class="am-questions">${questions.map(([title, text], index) => `<details${index ? '' : ' open'}><summary>${title}</summary><p>${text}</p></details>`).join('')}</div>
     </section>
     <section class="am-get" aria-labelledby="am-get-title">
-      ${mark}
       <div><h2 id="am-get-title">Provala con il primo link.</h2><p>Gratis, per Windows 10 e 11.</p></div>
       ${download}
     </section>
