@@ -24,9 +24,13 @@
 .portfolio-page .am-page .film-title{margin:0;font-size:var(--t-l);line-height:var(--lh-l);letter-spacing:var(--tracking);max-width:8em}
 .am-page .am-lead{font-size:clamp(22px,2.3vw,32px);font-weight:500;line-height:1.28;letter-spacing:-.02em;margin-bottom:16px}
 .am-pitch p{max-width:var(--measure)}
-.am-pitch p:not(.am-lead,.am-facts){font-size:var(--t-lead)}
+.am-pitch p:not(.am-lead){font-size:var(--t-lead)}
 .am-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px}
-.am-page .am-facts{margin-top:14px;font-size:var(--t-small);line-height:var(--lh-small);color:var(--muted)}
+/* Side by side, the button sits on the title's last line: as tall as that line, centred on its letters. */
+@media(min-width:961px){
+ .am-intro{align-items:end}
+ .am-actions{min-height:calc(var(--t-l)*var(--lh-l));margin-top:16px}
+}
 
 /* The app's window, in the same dark room as the animation. */
 .am-how{display:grid;grid-template-columns:var(--cols);align-items:center;gap:36px var(--col-gap);overflow:hidden;padding:clamp(24px,4.4vw,64px);border-radius:var(--r-panel);background:radial-gradient(60% 90% at 74% 50%,#ff9f0a2b,transparent) var(--am-graphite);color:var(--am-text)}
@@ -50,12 +54,7 @@
 .am-questions :is(a,strong){color:var(--text)}
 .am-questions a{text-decoration:underline;text-underline-offset:3px}
 
-/* A slim closing row on the grey of the contact section. */
-.am-get{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:var(--section);padding:16px 16px 16px 28px;border-radius:var(--r-panel);background:#e9ebf0}
-.night .am-get{background:#1b2644}
-.am-page .am-get h2{font-size:var(--t-s);line-height:var(--lh-s);letter-spacing:-.02em}
-.am-page .am-get p{font-size:var(--t-small);line-height:var(--lh-small);color:var(--muted)}
-.am-get .am-download{flex:none}
+.am-page .am-get{margin-top:var(--section);text-align:center}
 
 @media(max-width:960px){
  .am-intro,.am-how,.am-split{grid-template-columns:minmax(0,1fr)}
@@ -66,7 +65,6 @@
  .film-layout .film-main .am-film{height:auto;aspect-ratio:2/3}
  .am-features{grid-template-columns:minmax(0,1fr)}
  .am-features>div{padding:16px 0 20px}
- .am-get{flex-direction:column;align-items:stretch;padding:20px}
  .am-actions .am-download,.am-get .am-download{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.am-page *{transition:none!important}.film-layout .film-main .am-film:not(.is-loaded){background:var(--am-graphite)}}

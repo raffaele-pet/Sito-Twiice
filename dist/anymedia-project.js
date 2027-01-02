@@ -36,7 +36,6 @@ window.renderAnyMediaProject = (root, project) => {
         <p class="am-lead">Incolli un link. Ottieni il video, l’audio o le foto.</p>
         <p>AnyMedia Downloader riconosce cosa c’è dietro un link, lo scarica e lo salva in una cartella ordinata. Una sola finestra, nessuna registrazione.</p>
         <div class="am-actions">${download}${link(project.code, 'Codice su GitHub')}</div>
-        <p class="am-facts">Gratis, per Windows 10 e 11 a 64 bit. Circa 125 MB.</p>
       </div>
     </section>
     <section class="am-how" aria-labelledby="am-how-title">
@@ -52,10 +51,7 @@ window.renderAnyMediaProject = (root, project) => {
       <h2 id="am-questions-title">Prima di scaricarla.</h2>
       <div class="am-questions">${questions.map(([title, text], index) => `<details${index ? '' : ' open'}><summary>${title}</summary><p>${text}</p></details>`).join('')}</div>
     </section>
-    <section class="am-get" aria-labelledby="am-get-title">
-      <div><h2 id="am-get-title">Provala con il primo link.</h2><p>Gratis, per Windows 10 e 11.</p></div>
-      ${download}
-    </section>
+    <p class="am-get">${download}</p>
   </article>`;
   const film = root.querySelector('.am-film');
   film.firstElementChild.addEventListener('load', () => film.classList.add('is-loaded'), { once: true });
